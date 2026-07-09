@@ -1,0 +1,65 @@
+{
+  "id": "babelforge.process-runtime-demo",
+  "name": "Process Runtime Demo",
+  "version": "1.0.0",
+  "description": "A no-framework, non-PHP demo module used to validate BabelChrome process-runtime routing and lifecycle hooks.",
+  "type": "tool",
+  "enabled": true,
+  "runtime": {
+    "type": "process-runtime",
+    "mode": "on-demand",
+    "command": "/bin/sh",
+    "args": [
+      "bin/runtime.sh"
+    ],
+    "cwd": ".",
+    "timeoutMs": 5000,
+    "commands": {
+      "lifecycle": {
+        "command": "/bin/sh",
+        "args": [
+          "bin/runtime.sh",
+          "lifecycle"
+        ],
+        "timeoutMs": 5000
+      }
+    }
+  },
+  "routes": [
+    {
+      "scheme": "babelchrome",
+      "host": "process-runtime-demo",
+      "handler": "index"
+    },
+    {
+      "scheme": "babelchrome-internal",
+      "host": "process-runtime-demo-lifecycle",
+      "handler": "lifecycle"
+    }
+  ],
+  "fileTypes": [],
+  "hooks": [
+    "app.did-start",
+    "app.will-quit",
+    "settings.section.register"
+  ],
+  "permissions": [
+    "execute-local-processes"
+  ],
+  "menuItems": [
+    {
+      "id": "process-runtime-demo.open",
+      "label": "Open Process Runtime Demo",
+      "hook": "settings.section.register",
+      "route": "babelchrome://process-runtime-demo",
+      "contexts": [
+        "settings.modules"
+      ]
+    }
+  ],
+  "badge": {
+    "text": "PR",
+    "textColor": "#ffffff",
+    "backgroundColor": "#7a3ea1"
+  }
+}
